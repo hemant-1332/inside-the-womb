@@ -36,3 +36,14 @@ This is an educational companion, not a clinical tool. Measurements are approxim
 The Baby's development screen now renders a 3D educational illustration with pointer/touch orbit and zoom, stage-aware proportions across the 40-week selector, and selectable simplified views for the brain, heart, lungs, liver, digestive system, and placenta/cord. The scene is procedurally constructed in Three.js and is intentionally described as an educational illustration: it is not a scan-derived, clinical-grade anatomical reconstruction, and its internal organ shapes are simplified teaching representations. Weekly growth facts and maternal notes remain separate from the model and should be treated as general educational information, not personal medical guidance.
 
 Three.js 0.172.0 is distributed under the MIT License. The service worker caches same-origin app files and attempts to cache the Three.js modules when the browser permits it. Offline 3D availability depends on successful first-load caching and browser storage policies. Failed module requests are not replaced with the HTML app shell. Offline 3D availability depends on successful first-load caching and browser storage policies.
+
+
+## Open 3D model sources and licences
+
+The 3D model selector offers:
+- **Fetus in womb**: Mint Fetus in Womb Model, GLB, CC0 1.0 Universal. It is a static, single-mesh teaching model and is not week-specific.
+- **Female anatomy**: Open Anatomy 3D female model. Model assets CC BY 4.0; required attribution is displayed in the viewer.
+- **Reproductive anatomy**: OrganUI's HuBMAP Human Reference Atlas reproductive model, CC BY 4.0; attribution is displayed in the viewer.
+- **Week illustration**: the original procedural Three.js illustration. It remains a schematic educational illustration, not clinical anatomy.
+
+The models are loaded from their publishers' CDNs at runtime. First-load network access is required; offline availability depends on browser caching and publisher CDN CORS/cache policies. Model source and licence notices must remain visible. The adult anatomy models are not fetal models and must not be presented as such.
