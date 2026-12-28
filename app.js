@@ -61,3 +61,23 @@ document.querySelectorAll('.organ-button').forEach(b=>b.addEventListener('click'
 $('reset-camera').addEventListener('click',()=>window.InsideWomb3D?.reset());
 const originalShowWeek=showWeek;
 showWeek=function(n){originalShowWeek(n);$('scene-stage').textContent='Illustrative 3D · Week '+selected;window.InsideWomb3D?.setWeek(selected);};
+
+/* Local-only backup and restore for the user's pregnancy dates and diary. */
+$('export-data').addEventListener('click',()=>{
+ const payload={format:'inside-the-womb-backup',version:1,exportedAt:new Date().toISOString(),lmp:lmp(),notes:JSON.parse(localStorage.getItem(NOTES_KEY)||'[]')};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='inside-the-womb-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(url);toast('Private backup exported');
+});
+$('import-data').addEventListener('click',()=>$('import-file').click());
+$('import-file').addEventListener('change',async e=>{
+ const file=e.target.files?.[0];if(!file)return;
+ try{
+  const data=JSON.parse(await file.text());
+  if(data.format!=='inside-the-womb-backup'||data.version!==1||!Array.isArray(data.notes)||typeof data.lmp!=='string')throw new Error('Invalid backup');
+  if(data.lmp&&!/^\\d{4}-\\d{2}-\\d{2}$/.test(data.lmp))throw new Error('Invalid date');
+  if(data.notes.some(n=>!n||typeof n.date!=='string'||typeof n.text!=='string'))throw new Error('Invalid diary data');
+  localStorage.setItem(LMP_KEY,data.lmp);localStorage.setItem(NOTES_KEY,JSON.stringify(data.notes));
+  showWeek(current());renderNotes();toast('Backup restored on this device');
+ }catch(err){toast('Could not restore: choose a valid Inside the Womb backup');}
+ e.target.value='';
+});
