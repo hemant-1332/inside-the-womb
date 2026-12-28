@@ -3,6 +3,7 @@ import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.172.0/exampl
 
 const host=document.getElementById('fetal-scene');
 if(host){
+ try{
  const scene=new THREE.Scene();scene.background=null;
  const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,1.1,5.4);
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
@@ -93,4 +94,9 @@ if(host){
  document.getElementById('scene-loading').style.display='none';
  window.InsideWomb3D={setWeek,focus:setFocus,reset:()=>{active='whole';setFocus('whole')}};
  const initialWeek=Number(document.getElementById('week-title')?.textContent.match(/\d+/)?.[0]||13);setWeek(initialWeek);
+ }catch(error){
+  console.error('Inside the Womb 3D viewer could not start:',error);
+  const loading=document.getElementById('scene-loading');
+  if(loading){loading.textContent='3D is unavailable in this browser or device. You can still explore the weekly development information below.';loading.style.padding='24px';loading.style.textAlign='center';}
+ }
 }
