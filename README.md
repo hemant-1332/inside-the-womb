@@ -1,6 +1,6 @@
 # Inside the Womb — Phase 2
 
-A private-by-design, mobile-first pregnancy journey PWA. Includes a 40-week educational timeline, LMP-based dating, maternal changes, milestones, an on-device diary, and an interactive GLB 3D model viewer.
+A private-by-design, mobile-first pregnancy journey PWA. Includes a 40-week educational timeline, LMP-based dating, maternal changes, milestones, an on-device diary, a week-aware procedural 3D fetal illustration, and an interactive simplified anatomy explorer.
 
 ## Run locally
 
@@ -40,3 +40,10 @@ The service worker attempts to cache the GLB and viewer library after a successf
 ## Phase 2 model roadmap
 
 Add additional developmental-stage models only after verifying the exact source stage, provenance, redistribution rights, and mobile performance. A single generic model must never be presented as 40 distinct weekly anatomical stages. Clinical accuracy and gestational dating remain outside the scope of this educational companion.
+
+
+## Full 3D learning experience
+
+The Baby's development screen now renders a 3D educational illustration with pointer/touch orbit and zoom, stage-aware proportions across the 40-week selector, and selectable simplified views for the brain, heart, lungs, liver, digestive system, and placenta/cord. The scene is procedurally constructed in Three.js and is intentionally described as an educational illustration: it is not a scan-derived, clinical-grade anatomical reconstruction, and its internal organ shapes are simplified teaching representations. Weekly growth facts and maternal notes remain separate from the model and should be treated as general educational information, not personal medical guidance.
+
+Three.js 0.172.0 is distributed under the MIT License. The service worker caches the app and the Three.js modules when the browser permits it. Offline 3D availability depends on successful first-load caching and browser storage policies.
