@@ -11,7 +11,7 @@ self.addEventListener('install',event=>event.waitUntil((async()=>{
   fetch(new Request(MODEL_URL,{mode:'no-cors'})),
   fetch(VIEWER_URL)
  ]);
- if(assets[0].status==='fulfilled'&&assets[0].value.ok===false===false) await cache.put(MODEL_URL,assets[0].value);
+ if(assets[0].status==='fulfilled'&&(assets[0].value.type==='opaque'||assets[0].value.ok)) await cache.put(MODEL_URL,assets[0].value);
  if(assets[1].status==='fulfilled'&&assets[1].value.ok) await cache.put(VIEWER_URL,assets[1].value);
  await self.skipWaiting();
 })()));
