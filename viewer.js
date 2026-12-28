@@ -1,0 +1,96 @@
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js';
+import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/controls/OrbitControls.js';
+
+const host=document.getElementById('fetal-scene');
+if(host){
+ const scene=new THREE.Scene();scene.background=null;
+ const camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,1.1,5.4);
+ const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'high-performance'});
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.7));renderer.outputColorSpace=THREE.SRGBColorSpace;
+ renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.12;
+ host.prepend(renderer.domElement);
+ const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.06;controls.minDistance=2.5;controls.maxDistance=8;controls.target.set(0,.15,0);controls.autoRotate=true;controls.autoRotateSpeed=.55;
+ scene.add(new THREE.HemisphereLight(0xffd9e8,0x36213c,2.0));
+ const key=new THREE.DirectionalLight(0xffe7d9,3.2);key.position.set(3,4,5);scene.add(key);
+ const rim=new THREE.PointLight(0xd77da8,28,10);rim.position.set(-3,1,2);scene.add(rim);
+ const fill=new THREE.PointLight(0x9e8aff,13,9);fill.position.set(2,-2,-2);scene.add(fill);
+ const skin=new THREE.MeshPhysicalMaterial({color:0xe8ad9f,roughness:.48,metalness:0,clearcoat:.22,clearcoatRoughness:.55});
+ const skinLight=new THREE.MeshStandardMaterial({color:0xf3c4b7,roughness:.5});
+ const dark=new THREE.MeshStandardMaterial({color:0x754657,roughness:.7});
+ const organMats={
+ brain:new THREE.MeshStandardMaterial({color:0xe6a0c7,roughness:.55,emissive:0x351023}),
+ heart:new THREE.MeshStandardMaterial({color:0xd94c69,roughness:.42,emissive:0x4b0817}),
+ lungs:new THREE.MeshStandardMaterial({color:0xd9879b,roughness:.55,emissive:0x260a17}),
+ liver:new THREE.MeshStandardMaterial({color:0x9d4e54,roughness:.58}),
+ digestive:new THREE.MeshStandardMaterial({color:0xe8a56e,roughness:.58}),
+ placenta:new THREE.MeshStandardMaterial({color:0xb85d84,roughness:.62})
+ };
+ const fetus=new THREE.Group();scene.add(fetus);
+ const parts={};
+ function ellipsoid(parent,name,pos,scale,mat=skin){const m=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),mat);m.name=name;m.position.set(...pos);m.scale.set(...scale);parent.add(m);parts[name]=m;return m}
+ function bone(parent,name,a,b,r1,r2,mat=skin){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=new THREE.Vector3().subVectors(B,A);const m=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,d.length(),18,1),mat);m.name=name;m.position.copy(A).add(B).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());parent.add(m);parts[name]=m;return m}
+ ellipsoid(fetus,'torso',[0,.05,0],[.43,.76,.32]);
+ ellipsoid(fetus,'pelvis',[0,-.56,0],[.34,.35,.29]);
+ ellipsoid(fetus,'head',[.06,.96,0],[.48,.48,.43],skinLight);
+ ellipsoid(fetus,'earL',[-.38,1.0,.04],[.09,.13,.08]);ellipsoid(fetus,'earR',[.49,1.0,.04],[.09,.13,.08]);
+ ellipsoid(fetus,'eyeL',[-.11,1.03,.386],[.035,.035,.018],dark);ellipsoid(fetus,'eyeR',[.19,1.03,.386],[.035,.035,.018],dark);
+ bone(fetus,'neck',[0,.58,0],[.02,.7,0],.16,.13);
+ // Curled upper and lower limbs with soft joint forms.
+ for(const side of [-1,1]){
+  const x=side;
+  bone(fetus,'armUpper'+side,[x*.28,.35,0],[x*.54,-.03,.04],.13,.105);
+  ellipsoid(fetus,'elbow'+side,[x*.54,-.03,.04],[.11,.11,.11]);
+  bone(fetus,'armLower'+side,[x*.54,-.03,.04],[x*.38,-.36,.12],.10,.075);
+  ellipsoid(fetus,'hand'+side,[x*.38,-.4,.13],[.11,.13,.09],skinLight);
+  bone(fetus,'legUpper'+side,[x*.18,-.65,0],[x*.42,-.98,.03],.17,.13);
+  ellipsoid(fetus,'knee'+side,[x*.42,-.98,.03],[.13,.13,.13]);
+  bone(fetus,'legLower'+side,[x*.42,-.98,.03],[x*.22,-1.27,.16],.12,.085);
+  ellipsoid(fetus,'foot'+side,[x*.18,-1.31,.17],[.13,.08,.09],skinLight);
+ }
+ // Simplified internal anatomy: intentionally schematic and selectable.
+ const organs=new THREE.Group();fetus.add(organs);
+ ellipsoid(organs,'brain',[.06,1.0,-.02],[.29,.27,.3],organMats.brain);
+ ellipsoid(organs,'heart',[.04,.28,.28],[.13,.17,.11],organMats.heart).rotation.z=-.25;
+ ellipsoid(organs,'lungL',[-.18,.12,.23],[.14,.27,.1],organMats.lungs);
+ ellipsoid(organs,'lungR',[.2,.12,.23],[.14,.27,.1],organMats.lungs);
+ ellipsoid(organs,'liver',[.03,-.18,.25],[.28,.15,.1],organMats.liver);
+ ellipsoid(organs,'stomach',[.22,-.31,.24],[.12,.17,.1],organMats.digestive);
+ const gut=new THREE.Mesh(new THREE.TorusKnotGeometry(.12,.035,80,12,2,3),organMats.digestive);gut.position.set(-.02,-.48,.27);gut.scale.set(1,1.15,.7);organs.add(gut);parts.digestive=gut;
+ // Placenta and umbilical cord sit beside the fetus in the educational scene.
+ const placentaGroup=new THREE.Group();scene.add(placentaGroup);
+ const disc=new THREE.Mesh(new THREE.SphereGeometry(.48,32,24),organMats.placenta);disc.scale.set(.25,1.2,.65);disc.position.set(-1.1,.35,-.2);placentaGroup.add(disc);parts.placenta=disc;
+ const cordCurve=new THREE.CatmullRomCurve3([new THREE.Vector3(-.96,.1,-.12),new THREE.Vector3(-.72,-.05,.05),new THREE.Vector3(-.52,-.12,.2),new THREE.Vector3(-.28,-.02,.26)]);
+ const cord=new THREE.Mesh(new THREE.TubeGeometry(cordCurve,32,.045,10,false),new THREE.MeshStandardMaterial({color:0xe5a0b8,roughness:.5}));placentaGroup.add(cord);
+ // Decorative, low-contrast translucent fluid halo.
+ const halo=new THREE.Mesh(new THREE.SphereGeometry(1.72,48,36),new THREE.MeshBasicMaterial({color:0xe7a4c6,transparent:true,opacity:.055,side:THREE.BackSide}));halo.scale.set(.95,1.05,.72);scene.add(halo);
+ let active='whole',week=13;
+ const focusNames={brain:['brain'],heart:['heart'],lungs:['lungL','lungR'],liver:['liver'],digestive:['stomach','digestive'],placenta:['placenta']};
+ function setFocus(key){
+  active=key||'whole';controls.autoRotate=active==='whole';
+  const names=focusNames[active]||[];
+  fetus.traverse(o=>{if(o.isMesh){const isTarget=names.includes(o.name)|| (active==='digestive'&&o===gut);if(active==='whole'){o.material=o.userData.baseMaterial||o.material;o.visible=true}else if(o.parent===organs||o===parts.head||o===parts.torso||o===parts.pelvis){o.visible=isTarget||o===parts.head||o===parts.torso||o===parts.pelvis;if(!isTarget&&o.material&&o.material.transparent!==true){o.userData.baseMaterial=o.material;o.material=o.material.clone();o.material.transparent=true;o.material.opacity=.13}}else if(names.includes(o.name)){o.visible=true}}});
+  placentaGroup.visible=active==='whole'||active==='placenta';
+  if(active!=='whole'){const target=names.map(n=>parts[n]).find(Boolean);if(target){const world=new THREE.Vector3();target.getWorldPosition(world);controls.target.lerp(world,.65);camera.position.set(world.x+.45,world.y+.35,world.z+3.0)}}
+  else {controls.target.set(0,.15,0);camera.position.set(0,1.1,5.4)}
+ }
+ function setWeek(w){
+  week=Math.max(1,Math.min(40,w));const t=(week-1)/39;
+  // Stylized developmental progression: proportions shift by stage; no clinical morphometry implied.
+  const headRatio=.48-.20*t, torsoLength=.76+.32*t, limbGrowth=.72+.5*t;
+  parts.head.scale.setScalar(headRatio/.48);
+  parts.head.position.y=.96+.05*t;
+  parts.torso.scale.y=torsoLength/.76;parts.pelvis.scale.setScalar(.9+.12*t);
+  for(const [name,m] of Object.entries(parts)){if(name.startsWith('arm')||name.startsWith('leg')||name.startsWith('hand')||name.startsWith('foot'))m.scale.multiplyScalar(1); }
+  fetus.scale.setScalar(.76+.3*t);
+  document.getElementById('scene-stage').textContent='Illustrative 3D · Week '+week;
+  if(active!=='whole')setFocus(active);
+ }
+ function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)}
+ new ResizeObserver(resize).observe(host);resize();
+ const clock=new THREE.Clock();
+ function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05);controls.update(dt);renderer.render(scene,camera)}
+ animate();
+ document.getElementById('scene-loading').style.display='none';
+ window.InsideWomb3D={setWeek,focus:setFocus,reset:()=>{active='whole';setFocus('whole')}};
+ setWeek(13);
+}
