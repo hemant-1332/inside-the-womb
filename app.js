@@ -74,7 +74,7 @@ $('import-file').addEventListener('change',async e=>{
  try{
   const data=JSON.parse(await file.text());
   if(data.format!=='inside-the-womb-backup'||data.version!==1||!Array.isArray(data.notes)||typeof data.lmp!=='string')throw new Error('Invalid backup');
-  if(data.lmp&&!/^\\d{4}-\\d{2}-\\d{2}$/.test(data.lmp))throw new Error('Invalid date');
+  if(data.lmp&&!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(data.lmp))throw new Error('Invalid date');
   if(data.notes.some(n=>!n||typeof n.date!=='string'||typeof n.text!=='string'))throw new Error('Invalid diary data');
   localStorage.setItem(LMP_KEY,data.lmp);localStorage.setItem(NOTES_KEY,JSON.stringify(data.notes));
   showWeek(current());renderNotes();toast('Backup restored on this device');
