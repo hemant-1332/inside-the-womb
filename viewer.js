@@ -1,5 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/controls/OrbitControls.js';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from 'https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/libs/meshopt_decoder.module.js';
 
 const host=document.getElementById('fetal-scene');
 if(host){
@@ -27,6 +29,9 @@ if(host){
  placenta:new THREE.MeshStandardMaterial({color:0xb85d84,roughness:.62})
  };
  const fetus=new THREE.Group();scene.add(fetus);
+ const assetRoot=new THREE.Group();scene.add(assetRoot);assetRoot.visible=false;
+ const assetLoader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
+ const assetCache=new Map();let activeAsset='illustration';let loadedAsset=null;
  const parts={};
  function ellipsoid(parent,name,pos,scale,mat=skin){const m=new THREE.Mesh(new THREE.SphereGeometry(1,32,24),mat);m.name=name;m.position.set(...pos);m.scale.set(...scale);parent.add(m);parts[name]=m;return m}
  function bone(parent,name,a,b,r1,r2,mat=skin){const A=new THREE.Vector3(...a),B=new THREE.Vector3(...b),d=new THREE.Vector3().subVectors(B,A);const m=new THREE.Mesh(new THREE.CylinderGeometry(r2,r1,d.length(),18,1),mat);m.name=name;m.position.copy(A).add(B).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());parent.add(m);parts[name]=m;return m}
@@ -67,6 +72,12 @@ if(host){
  let active='whole',week=13;
  const focusNames={brain:['brain'],heart:['heart'],lungs:['lungL','lungR'],liver:['liver'],digestive:['stomach','digestive'],placenta:['placenta']};
  function setFocus(key){
+  if(activeAsset!=='illustration'&&loadedAsset){
+   const map={brain:['brain'],heart:['heart'],lungs:['lung_l','lung_r','lungL','lungR'],liver:['liver'],digestive:['stomach','intestines','small_intestine','large_intestine'],placenta:['placenta'],whole:[]};
+   const targets=map[key]||[];loadedAsset.traverse(o=>{if(o.isMesh){const hit=targets.some(n=>o.name.toLowerCase().includes(n.toLowerCase()));o.visible=key==='whole'||hit;}});
+   document.getElementById('anatomy-title').textContent=key==='whole'?'Whole model':key[0].toUpperCase()+key.slice(1);
+   return;
+  }
   active=key||'whole';controls.autoRotate=active==='whole'&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const names=focusNames[active]||[];
   fetus.traverse(o=>{if(!o.isMesh)return;if(active==='whole'){if(o.userData.baseMaterial)o.material=o.userData.baseMaterial;o.visible=true;return;}const isTarget=names.includes(o.name)||(active==='digestive'&&o===gut);const isContext=o===parts.head||o===parts.torso||o===parts.pelvis;o.visible=isTarget||isContext;if(isContext&&!isTarget){if(!o.userData.baseMaterial)o.userData.baseMaterial=o.material;if(!o.material.transparent){o.material=o.material.clone();o.material.transparent=true;}o.material.opacity=.12;}});
@@ -86,13 +97,38 @@ if(host){
   document.getElementById('scene-stage').textContent='Illustrative 3D · Week '+week;
   if(active!=='whole')setFocus(active);
  }
+ async function showAsset(key){
+  const sources={
+   womb:{url:'https://mint.gg/free-3d-models/download/fetus-in-womb-model.glb',label:'Fetus in womb · CC0 1.0',credit:'Fetus in Womb Model by Mint · CC0 1.0 Universal. Static teaching model; not week-specific.'},
+   female:{url:'https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/anatomy-female.glb',label:'Female anatomy · CC BY 4.0',credit:'Open Anatomy 3D. Model data CC BY 4.0; adapted from BodyParts3D (DBCLS), HuBMAP Human Reference Atlas and MakeHuman. See repository attribution.'},
+   reproductive:{url:'https://cdn.jsdelivr.net/gh/organui/uterus-3d@fbe69d330f0ee0ccaa7dfb4e8d06e10145e0d53a/public/models/reproductive.glb',label:'Reproductive anatomy · CC BY 4.0',credit:'HuBMAP Human Reference Atlas 3D Reference Object Library, adapted by OrganUI · CC BY 4.0.'}
+  };
+  const source=sources[key];if(!source)return;
+  const status=document.getElementById('scene-loading');status.style.display='grid';status.textContent='Loading '+source.label+'…';
+  try{
+   if(!assetCache.has(key)){const gltf=await assetLoader.loadAsync(source.url);assetCache.set(key,gltf.scene);}
+   if(loadedAsset)assetRoot.remove(loadedAsset);
+   loadedAsset=assetCache.get(key).clone(true);assetRoot.add(loadedAsset);
+   const box=new THREE.Box3().setFromObject(loadedAsset),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
+   loadedAsset.position.sub(center);const maxDim=Math.max(size.x,size.y,size.z)||1;loadedAsset.scale.setScalar(3.0/maxDim);
+   assetRoot.visible=true;fetus.visible=false;placentaGroup.visible=false;activeAsset=key;
+   controls.target.set(0,0,0);camera.position.set(0,0.55,5.3);controls.update();
+   document.getElementById('scene-stage').textContent=source.label;
+   document.getElementById('anatomy-stage').textContent=source.label;
+   document.getElementById('asset-credit').textContent=source.credit;
+   document.querySelectorAll('.model-choice').forEach(b=>b.classList.toggle('active',b.dataset.model===key));
+   status.style.display='none';
+  }catch(error){console.error('3D asset failed to load',key,error);status.textContent='This model could not load. Check your connection and try again.';}
+ }
+ function showIllustration(){assetRoot.visible=false;fetus.visible=true;placentaGroup.visible=true;activeAsset='illustration';document.getElementById('scene-stage').textContent='Illustrative 3D · Week '+week;document.getElementById('asset-credit').textContent='Procedural educational illustration · simplified shapes, not clinical anatomy.';document.querySelectorAll('.model-choice').forEach(b=>b.classList.toggle('active',b.dataset.model==='illustration'));setWeek(week);}
+ document.querySelectorAll('.model-choice').forEach(b=>b.addEventListener('click',()=>b.dataset.model==='illustration'?showIllustration():showAsset(b.dataset.model)));
  function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)}
  new ResizeObserver(resize).observe(host);resize();
  const clock=new THREE.Clock();
  function animate(){requestAnimationFrame(animate);const dt=Math.min(clock.getDelta(),.05);controls.update(dt);renderer.render(scene,camera)}
  animate();
  document.getElementById('scene-loading').style.display='none';
- window.InsideWomb3D={setWeek,focus:setFocus,reset:()=>{active='whole';setFocus('whole')}};
+ window.InsideWomb3D={setWeek,focus:setFocus,reset:()=>{active='whole';if(activeAsset!=='illustration')showAsset(activeAsset);else setFocus('whole')},showAsset,showIllustration};
  const initialWeek=Number(document.getElementById('week-title')?.textContent.match(/\d+/)?.[0]||13);setWeek(initialWeek);
  }catch(error){
   console.error('Inside the Womb 3D viewer could not start:',error);
