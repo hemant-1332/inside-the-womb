@@ -1,4 +1,4 @@
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js';
+import * as THREE from 'three';
 import { OrbitControls } from 'https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/controls/OrbitControls.js';
 
 const host=document.getElementById('fetal-scene');
@@ -92,5 +92,5 @@ if(host){
  animate();
  document.getElementById('scene-loading').style.display='none';
  window.InsideWomb3D={setWeek,focus:setFocus,reset:()=>{active='whole';setFocus('whole')}};
- setWeek(13);
+ const initialWeek=Number(document.getElementById('week-title')?.textContent.match(/\d+/)?.[0]||13);setWeek(initialWeek);
 }
