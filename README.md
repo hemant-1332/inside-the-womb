@@ -28,7 +28,7 @@ LMP, preferences, and diary entries are stored in browser localStorage on the de
 
 ## Medical scope
 
-This is an educational companion, not a clinical tool. Measurements are approximate population references. The womb art is illustrative and is not a 3D anatomical model, ultrasound, or diagnostic scan. Consult your maternity care team for medical decisions.
+This is an educational companion, not a clinical tool. Measurements are approximate population references. The 3D anatomy explorer is a simplified educational illustration, not a scan-derived or clinically validated anatomical reconstruction, ultrasound, or diagnostic scan. Consult your maternity care team for medical decisions.
 
 
 ## Full 3D learning experience
