@@ -66,9 +66,9 @@ if(host){
  let active='whole',week=13;
  const focusNames={brain:['brain'],heart:['heart'],lungs:['lungL','lungR'],liver:['liver'],digestive:['stomach','digestive'],placenta:['placenta']};
  function setFocus(key){
-  active=key||'whole';controls.autoRotate=active==='whole';
+  active=key||'whole';controls.autoRotate=active==='whole'&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const names=focusNames[active]||[];
-  fetus.traverse(o=>{if(o.isMesh){const isTarget=names.includes(o.name)|| (active==='digestive'&&o===gut);if(active==='whole'){o.material=o.userData.baseMaterial||o.material;o.visible=true}else if(o.parent===organs||o===parts.head||o===parts.torso||o===parts.pelvis){o.visible=isTarget||o===parts.head||o===parts.torso||o===parts.pelvis;if(!isTarget&&o.material&&o.material.transparent!==true){o.userData.baseMaterial=o.material;o.material=o.material.clone();o.material.transparent=true;o.material.opacity=.13}}else if(names.includes(o.name)){o.visible=true}}});
+  fetus.traverse(o=>{if(!o.isMesh)return;if(active==='whole'){if(o.userData.baseMaterial)o.material=o.userData.baseMaterial;o.visible=true;return;}const isTarget=names.includes(o.name)||(active==='digestive'&&o===gut);const isContext=o===parts.head||o===parts.torso||o===parts.pelvis;o.visible=isTarget||isContext;if(isContext&&!isTarget){if(!o.userData.baseMaterial)o.userData.baseMaterial=o.material;if(!o.material.transparent){o.material=o.material.clone();o.material.transparent=true;}o.material.opacity=.12;}});
   placentaGroup.visible=active==='whole'||active==='placenta';
   if(active!=='whole'){const target=names.map(n=>parts[n]).find(Boolean);if(target){const world=new THREE.Vector3();target.getWorldPosition(world);controls.target.lerp(world,.65);camera.position.set(world.x+.45,world.y+.35,world.z+3.0)}}
   else {controls.target.set(0,.15,0);camera.position.set(0,1.1,5.4)}
@@ -80,7 +80,7 @@ if(host){
   parts.head.scale.setScalar(headRatio/.48);
   parts.head.position.y=.96+.05*t;
   parts.torso.scale.y=torsoLength/.76;parts.pelvis.scale.setScalar(.9+.12*t);
-  for(const [name,m] of Object.entries(parts)){if(name.startsWith('arm')||name.startsWith('leg')||name.startsWith('hand')||name.startsWith('foot'))m.scale.multiplyScalar(1); }
+  
   fetus.scale.setScalar(.76+.3*t);
   document.getElementById('scene-stage').textContent='Illustrative 3D · Week '+week;
   if(active!=='whole')setFocus(active);
