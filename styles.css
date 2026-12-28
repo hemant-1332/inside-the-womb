@@ -14,3 +14,5 @@ model-viewer{display:block;width:100%;height:clamp(320px,58vw,520px);background:
 .organ-buttons{display:flex;gap:7px;flex-wrap:wrap;margin:12px 0}.organ-button{padding:8px 11px;border-radius:30px;font-size:11px;background:#ffffff08}.organ-button.active{background:#8c568e;border-color:#d9a2d5}
 .anatomy-description{font-size:13px;line-height:1.65;color:#e8dce7;margin:8px 0 4px}.model-note{font-size:11px!important;line-height:1.55;color:#cbb7cb!important;margin:10px auto 2px;max-width:760px}
 @media(max-width:650px){.fetal-scene{height:390px}.anatomy-panel{padding:12px}.organ-buttons{gap:6px}.organ-button{padding:8px 10px}}
+
+.backup-tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}.backup-help{font-size:11px!important;color:#b8a8bb!important;margin:0!important}
