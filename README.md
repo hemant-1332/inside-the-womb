@@ -31,17 +31,6 @@ LMP, preferences, and diary entries are stored in browser localStorage on the de
 This is an educational companion, not a clinical tool. Measurements are approximate population references. The womb art is illustrative and is not a 3D anatomical model, ultrasound, or diagnostic scan. Consult your maternity care team for medical decisions.
 
 
-## Interactive 3D model
-
-The Baby's development view includes a real-time GLB model viewer using Google's `model-viewer` web component (Apache-2.0). The currently included stylized Human Embryo Model is provided by Mint under CC0 1.0 Universal: https://mint.gg/free-3d-models/human-embryo-model. It is a static, single-mesh general embryo reference (19,424 triangles), not a clinically validated week-specific fetal model, and it is not rigged or animated. The app deliberately labels it as a general reference rather than implying that it changes with the selected week. Users can rotate and zoom with touch or pointer controls.
-
-The service worker attempts to cache the GLB and viewer library after a successful online load for subsequent offline use. First installation and initial asset caching require an internet connection. Model asset licence: CC0 1.0 Universal. Viewer library: Apache-2.0.
-
-## Phase 2 model roadmap
-
-Add additional developmental-stage models only after verifying the exact source stage, provenance, redistribution rights, and mobile performance. A single generic model must never be presented as 40 distinct weekly anatomical stages. Clinical accuracy and gestational dating remain outside the scope of this educational companion.
-
-
 ## Full 3D learning experience
 
 The Baby's development screen now renders a 3D educational illustration with pointer/touch orbit and zoom, stage-aware proportions across the 40-week selector, and selectable simplified views for the brain, heart, lungs, liver, digestive system, and placenta/cord. The scene is procedurally constructed in Three.js and is intentionally described as an educational illustration: it is not a scan-derived, clinical-grade anatomical reconstruction, and its internal organ shapes are simplified teaching representations. Weekly growth facts and maternal notes remain separate from the model and should be treated as general educational information, not personal medical guidance.
