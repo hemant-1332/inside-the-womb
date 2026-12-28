@@ -74,8 +74,16 @@ if(host){
  function setFocus(key){
   if(activeAsset!=='illustration'&&loadedAsset){
    const map={brain:['brain'],heart:['heart'],lungs:['lung_l','lung_r','lungL','lungR'],liver:['liver'],digestive:['stomach','intestines','small_intestine','large_intestine'],placenta:['placenta'],whole:[]};
-   const targets=map[key]||[];loadedAsset.traverse(o=>{if(o.isMesh){const hit=targets.some(n=>o.name.toLowerCase().includes(n.toLowerCase()));o.visible=key==='whole'||hit;}});
-   document.getElementById('anatomy-title').textContent=key==='whole'?'Whole model':key[0].toUpperCase()+key.slice(1);
+   const targets=map[key]||[];
+   let matches=0;
+   loadedAsset.traverse(o=>{if(o.isMesh){const hit=targets.some(n=>o.name.toLowerCase().includes(n.toLowerCase()));if(hit)matches++;o.visible=key==='whole'||targets.length===0||hit;}});
+   // Never blank an imported model when a source asset lacks a requested structure.
+   if(targets.length>0&&matches===0)loadedAsset.traverse(o=>{if(o.isMesh)o.visible=true;});
+   const title=document.getElementById('anatomy-title');
+   if(title)title.textContent=key==='whole'?'Whole model':key[0].toUpperCase()+key.slice(1);
+   const description=document.getElementById('anatomy-description');
+   if(description&&targets.length>0&&matches===0)description.textContent='This structure is not separately labelled in the selected reference model. The full model remains visible; switch to Week illustration for the simplified selectable teaching view.';
+   else if(description&&targets.length>0)description.textContent='Highlighted structures are based on the labels available in this reference model. This is an educational reference, not a clinical reconstruction.';
    return;
   }
   active=key||'whole';controls.autoRotate=active==='whole'&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -111,7 +119,11 @@ if(host){
    loadedAsset=assetCache.get(key).clone(true);assetRoot.add(loadedAsset);
    const box=new THREE.Box3().setFromObject(loadedAsset),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
    loadedAsset.position.sub(center);const maxDim=Math.max(size.x,size.y,size.z)||1;loadedAsset.scale.setScalar(3.0/maxDim);
-   assetRoot.visible=true;fetus.visible=false;placentaGroup.visible=false;activeAsset=key;
+   assetRoot.visible=true;fetus.visible=false;placentaGroup.visible=false;activeAsset=key;active='whole';
+   document.querySelectorAll('.organ-button').forEach(b=>b.classList.toggle('active',b.dataset.organ==='whole'));
+   document.getElementById('anatomy-title').textContent='Whole model';
+   document.getElementById('anatomy-description').textContent='Rotate this reference model. Some structures may not be separately selectable; use Week illustration for the simplified organ-by-organ teaching view.';
+   controls.autoRotate=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
    controls.target.set(0,0,0);camera.position.set(0,0.55,5.3);controls.update();
    document.getElementById('scene-stage').textContent=source.label;
    document.getElementById('anatomy-stage').textContent=source.label;
@@ -120,7 +132,7 @@ if(host){
    status.style.display='none';
   }catch(error){console.error('3D asset failed to load',key,error);status.textContent='This model could not load. Check your connection and try again.';}
  }
- function showIllustration(){assetRoot.visible=false;fetus.visible=true;placentaGroup.visible=true;activeAsset='illustration';document.getElementById('scene-stage').textContent='Illustrative 3D · Week '+week;document.getElementById('asset-credit').textContent='Procedural educational illustration · simplified shapes, not clinical anatomy.';document.querySelectorAll('.model-choice').forEach(b=>b.classList.toggle('active',b.dataset.model==='illustration'));setWeek(week);}
+ function showIllustration(){assetRoot.visible=false;fetus.visible=true;placentaGroup.visible=true;activeAsset='illustration';active='whole';controls.autoRotate=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;document.querySelectorAll('.organ-button').forEach(b=>b.classList.toggle('active',b.dataset.organ==='whole'));document.getElementById('anatomy-title').textContent='Whole baby';document.getElementById('anatomy-description').textContent='Rotate the model to explore the overall form. Select a body system to learn what develops during pregnancy.';document.getElementById('scene-stage').textContent='Illustrative 3D · Week '+week;document.getElementById('asset-credit').textContent='Procedural educational illustration · simplified shapes, not clinical anatomy.';document.querySelectorAll('.model-choice').forEach(b=>b.classList.toggle('active',b.dataset.model==='illustration'));setWeek(week);}
  document.querySelectorAll('.model-choice').forEach(b=>b.addEventListener('click',()=>b.dataset.model==='illustration'?showIllustration():showAsset(b.dataset.model)));
  function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)}
  new ResizeObserver(resize).observe(host);resize();
