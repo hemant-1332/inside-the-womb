@@ -41,9 +41,9 @@ Three.js 0.172.0 is distributed under the MIT License. The service worker caches
 ## Open 3D model sources and licences
 
 The 3D model selector offers:
-- **Fetus in womb**: Mint Fetus in Womb Model, GLB, CC0 1.0 Universal. It is a static, single-mesh teaching model and is not week-specific.
+- **Default — Fetus in womb**: Mint Fetus in Womb Model, GLB, CC0 1.0 Universal. It is a static, single-mesh teaching model and is not week-specific. It can be rotated and zoomed, but it does not animate fetal movement or morph across gestational weeks.
 - **Female anatomy**: Open Anatomy 3D female model. Model assets CC BY 4.0; required attribution is displayed in the viewer.
 - **Reproductive anatomy**: OrganUI's HuBMAP Human Reference Atlas reproductive model, CC BY 4.0; attribution is displayed in the viewer.
-- **Week illustration**: the original procedural Three.js illustration. It remains a schematic educational illustration, not clinical anatomy.
+- **Schematic week illustration**: the original procedural Three.js illustration. It remains a deliberately simplified teaching graphic, not a realistic fetal model or clinical anatomy. It is retained as an optional organ-selection illustration.
 
 The models are loaded from their publishers' CDNs at runtime. First-load network access is required; offline availability depends on browser caching and publisher CDN CORS/cache policies. Model source and licence notices must remain visible. The adult anatomy models are not fetal models and must not be presented as such.
