@@ -102,7 +102,7 @@ if(host){
   parts.torso.scale.y=torsoLength/.76;parts.pelvis.scale.setScalar(.9+.12*t);
   
   fetus.scale.setScalar(.76+.3*t);
-  document.getElementById('scene-stage').textContent='Illustrative 3D · Week '+week;
+  if(activeAsset==='illustration')document.getElementById('scene-stage').textContent='Schematic illustration · Week '+week;
   if(active!=='whole')setFocus(active);
  }
  async function showAsset(key){
@@ -130,7 +130,16 @@ if(host){
    document.getElementById('asset-credit').textContent=source.credit;
    document.querySelectorAll('.model-choice').forEach(b=>b.classList.toggle('active',b.dataset.model===key));
    status.style.display='none';
-  }catch(error){console.error('3D asset failed to load',key,error);status.textContent='This model could not load. Check your connection and try again.';}
+  }catch(error){
+   console.error('3D asset failed to load',key,error);
+   status.textContent='Reference model unavailable. Showing the schematic week illustration instead.';
+   if(key==='womb'){
+    assetRoot.visible=false;fetus.visible=true;placentaGroup.visible=true;activeAsset='illustration';active='whole';
+    document.querySelectorAll('.model-choice').forEach(b=>b.classList.toggle('active',b.dataset.model==='illustration'));
+    document.getElementById('asset-credit').textContent='Fallback: procedural schematic illustration · not clinical anatomy.';
+    document.getElementById('scene-stage').textContent='Schematic illustration · Week '+week;
+   }
+  }
  }
  function showIllustration(){assetRoot.visible=false;fetus.visible=true;placentaGroup.visible=true;activeAsset='illustration';active='whole';controls.autoRotate=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;document.querySelectorAll('.organ-button').forEach(b=>b.classList.toggle('active',b.dataset.organ==='whole'));document.getElementById('anatomy-title').textContent='Whole baby';document.getElementById('anatomy-description').textContent='Rotate the model to explore the overall form. Select a body system to learn what develops during pregnancy.';document.getElementById('scene-stage').textContent='Illustrative 3D · Week '+week;document.getElementById('asset-credit').textContent='Procedural educational illustration · simplified shapes, not clinical anatomy.';document.querySelectorAll('.model-choice').forEach(b=>b.classList.toggle('active',b.dataset.model==='illustration'));setWeek(week);}
  document.querySelectorAll('.model-choice').forEach(b=>b.addEventListener('click',()=>b.dataset.model==='illustration'?showIllustration():showAsset(b.dataset.model)));
@@ -142,6 +151,8 @@ if(host){
  document.getElementById('scene-loading').style.display='none';
  window.InsideWomb3D={setWeek,focus:setFocus,reset:()=>{active='whole';if(activeAsset!=='illustration')showAsset(activeAsset);else setFocus('whole')},showAsset,showIllustration};
  const initialWeek=Number(document.getElementById('week-title')?.textContent.match(/\d+/)?.[0]||13);setWeek(initialWeek);
+ // Start with the real static fetus-in-womb reference, not the crude procedural spheres.
+ showAsset('womb');
  }catch(error){
   console.error('Inside the Womb 3D viewer could not start:',error);
   const loading=document.getElementById('scene-loading');
