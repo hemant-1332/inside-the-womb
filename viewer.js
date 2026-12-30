@@ -143,6 +143,7 @@ if(host){
  }
  function showIllustration(){host.style.display='';const anatomyPanel=document.querySelector('.anatomy-panel');if(anatomyPanel)anatomyPanel.style.display='';assetRoot.visible=false;fetus.visible=true;placentaGroup.visible=true;activeAsset='illustration';active='whole';controls.autoRotate=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;document.querySelectorAll('.organ-button').forEach(b=>b.classList.toggle('active',b.dataset.organ==='whole'));document.getElementById('anatomy-title').textContent='Whole baby';document.getElementById('anatomy-description').textContent='Rotate the model to explore the overall form. Select a body system to learn what develops during pregnancy.';document.getElementById('scene-stage').textContent='Illustrative 3D · Week '+week;document.getElementById('asset-credit').textContent='Procedural educational illustration · simplified shapes, not clinical anatomy.';document.querySelectorAll('.model-choice').forEach(b=>b.classList.toggle('active',b.dataset.model==='illustration'));setWeek(week);}
  document.querySelectorAll('.model-choice').forEach(b=>b.addEventListener('click',()=>b.dataset.model==='illustration'?showIllustration():showAsset(b.dataset.model)));
+ document.getElementById('show-schematic')?.addEventListener('click',showIllustration);
  function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)}
  new ResizeObserver(resize).observe(host);resize();
  const clock=new THREE.Clock();
