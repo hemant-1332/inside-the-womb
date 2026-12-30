@@ -102,8 +102,26 @@ The locally hosted NIH model is **Carnegie Human Embryo Stage 20**, not a 14-wee
 
 ### Next asset acquisition priorities
 
-- Contact HDBR to request permission and suitable downloadable fetal model files for web education and public/commercial hosting.
-- Evaluate the eklirik asset pack as the paid alternative; do not purchase without explicit user approval.
+- Prioritise assets with explicit open licences (CC0, CC BY, or compatible open-source terms) that permit redistribution and modification in a public web app.
+- HDBR may be contacted as a research lead, but it is not currently treated as open source; do not bundle its models unless explicit redistribution permission is granted.
+- Do not purchase commercial asset packs. The eklirik pack is excluded from the project because the user has chosen an open-source-only asset strategy.
 - Use the Oxford / DHARANI brain resources only for a separate brain research module and only within their non-commercial terms.
 - Add a model to a pregnancy week only when the source age, dating convention, licence and model scope are known.
 - Never scale a single Carnegie embryo model to imply that it depicts later fetal weeks.
+
+
+### Open-source-only asset policy
+
+The project will not buy commercial 3D asset packs. New model files must have a verifiable licence that permits the intended public redistribution and modification. Preferred terms are CC0, CC BY 4.0, or a compatible permissive licence. CC BY-NC assets are excluded from any commercial-capable distribution; CC BY-NC-ND and unclear/no-licence files are not copied into the repository. A model that is merely downloadable or visible in a research viewer is not automatically open source.
+
+Current usable assets:
+- NIH Carnegie Stage 20: CC BY 4.0, locally hosted with attribution.
+- Open Anatomy 3D female anatomy: model data CC BY 4.0 with attribution.
+- OrganUI reproductive anatomy: Human Reference Atlas model data CC BY 4.0 with attribution.
+- Original procedural week illustration: authored in this project; explicitly schematic, not realistic clinical anatomy.
+
+Additional promising research lead:
+- 3D atlas of the human fetal chondrocranium in the middle trimester (13–19 weeks), Scientific Data (2024), DOI 10.1038/s41597-024-03455-1. Article and data are CC BY 4.0; BioStudies accession S-BSST1227 provides stage-specific STL skull/cartilage meshes and segmented masks. This is a partial fetal head/skull anatomy dataset, not a whole fetus. It is suitable for a separately labelled skeletal anatomy module after downloading and validating the individual files. Article: https://www.nature.com/articles/s41597-024-03455-1; data: https://www.ebi.ac.uk/biostudies/studies/S-BSST1227.
+- The HDBR Atlas provides research fetal 3D specimens, but files are supplied on request for research/teaching and redistribution rights are not established here. Treat as permission-required, not open source.
+- Oxford OMNI fetal brain atlas uses CC BY-NC 4.0 and is excluded from public/commercial redistribution unless separately licensed.
+- 3D Atlas of Human Embryology uses CC BY-NC-ND 4.0 and is excluded from redistribution or modification.
