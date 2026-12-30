@@ -151,8 +151,8 @@ if(host){
  document.getElementById('scene-loading').style.display='none';
  window.InsideWomb3D={setWeek,focus:setFocus,reset:()=>{active='whole';if(activeAsset!=='illustration')showAsset(activeAsset);else setFocus('whole')},showAsset,showIllustration};
  const initialWeek=Number(document.getElementById('week-title')?.textContent.match(/\d+/)?.[0]||13);setWeek(initialWeek);
- // Start with the real static fetus-in-womb reference, not the crude procedural spheres.
- showAsset('womb');
+ // Start with the clearly labelled schematic; research specimen links open NIH's own viewer.
+ showIllustration();
  }catch(error){
   console.error('Inside the Womb 3D viewer could not start:',error);
   const loading=document.getElementById('scene-loading');
