@@ -141,7 +141,7 @@ if(host){
    }
   }
  }
- function showIllustration(){assetRoot.visible=false;fetus.visible=true;placentaGroup.visible=true;activeAsset='illustration';active='whole';controls.autoRotate=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;document.querySelectorAll('.organ-button').forEach(b=>b.classList.toggle('active',b.dataset.organ==='whole'));document.getElementById('anatomy-title').textContent='Whole baby';document.getElementById('anatomy-description').textContent='Rotate the model to explore the overall form. Select a body system to learn what develops during pregnancy.';document.getElementById('scene-stage').textContent='Illustrative 3D · Week '+week;document.getElementById('asset-credit').textContent='Procedural educational illustration · simplified shapes, not clinical anatomy.';document.querySelectorAll('.model-choice').forEach(b=>b.classList.toggle('active',b.dataset.model==='illustration'));setWeek(week);}
+ function showIllustration(){host.style.display='';const anatomyPanel=document.querySelector('.anatomy-panel');if(anatomyPanel)anatomyPanel.style.display='';assetRoot.visible=false;fetus.visible=true;placentaGroup.visible=true;activeAsset='illustration';active='whole';controls.autoRotate=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;document.querySelectorAll('.organ-button').forEach(b=>b.classList.toggle('active',b.dataset.organ==='whole'));document.getElementById('anatomy-title').textContent='Whole baby';document.getElementById('anatomy-description').textContent='Rotate the model to explore the overall form. Select a body system to learn what develops during pregnancy.';document.getElementById('scene-stage').textContent='Illustrative 3D · Week '+week;document.getElementById('asset-credit').textContent='Procedural educational illustration · simplified shapes, not clinical anatomy.';document.querySelectorAll('.model-choice').forEach(b=>b.classList.toggle('active',b.dataset.model==='illustration'));setWeek(week);}
  document.querySelectorAll('.model-choice').forEach(b=>b.addEventListener('click',()=>b.dataset.model==='illustration'?showIllustration():showAsset(b.dataset.model)));
  function resize(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)}
  new ResizeObserver(resize).observe(host);resize();
@@ -151,8 +151,10 @@ if(host){
  document.getElementById('scene-loading').style.display='none';
  window.InsideWomb3D={setWeek,focus:setFocus,reset:()=>{active='whole';if(activeAsset!=='illustration')showAsset(activeAsset);else setFocus('whole')},showAsset,showIllustration};
  const initialWeek=Number(document.getElementById('week-title')?.textContent.match(/\d+/)?.[0]||13);setWeek(initialWeek);
- // Start with the clearly labelled schematic; research specimen links open NIH's own viewer.
- showIllustration();
+ // Research-first default: do not present the crude schematic as the primary baby model.
+ host.style.display='none';const anatomyPanel=document.querySelector('.anatomy-panel');if(anatomyPanel)anatomyPanel.style.display='none';
+ document.getElementById('scene-stage').textContent='Research specimens available below';
+ document.getElementById('anatomy-title').textContent='Schematic anatomy';
  }catch(error){
   console.error('Inside the Womb 3D viewer could not start:',error);
   const loading=document.getElementById('scene-loading');
