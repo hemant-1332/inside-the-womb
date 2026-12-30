@@ -1,6 +1,6 @@
 # Inside the Womb — Phase 2
 
-A private-by-design, mobile-first pregnancy journey PWA. Includes a 40-week educational timeline, LMP-based dating, maternal changes, milestones, an on-device diary, a week-aware procedural 3D fetal illustration, and an interactive simplified anatomy explorer.
+A private-by-design, mobile-first pregnancy journey PWA. Includes a 40-week educational timeline, LMP-based dating, maternal changes, milestones, an on-device diary, and a Three.js viewer for licensed research specimens and clearly labelled educational illustrations.
 
 ## Run locally
 
@@ -84,3 +84,26 @@ The Pages deployment downloads the NIH 3D Stage 20 GLB during the build and bund
 The GLB is approximately 8.7 MB and contains one mesh with 103,500 triangles. It is a static research reconstruction of a Carnegie Stage 20 embryo, not a gestational-week-20 fetus, not animated, and not a clinically validated scan. The model's source description is based on segmentation of the Carnegie Collection of Embryology specimen.
 
 The binary is fetched from the official NIH 3D output endpoint at build time rather than committed as a binary Git object. This keeps the repository source lightweight while serving the deployed model from the PWA's own origin.
+
+
+## Research-backed fetal visualisation roadmap
+
+### Current specimen age correction
+
+The locally hosted NIH model is **Carnegie Human Embryo Stage 20**, not a 14-week fetus. Carnegie Stage 20 is a morphological embryonic stage around 51–53 days after fertilisation (approximately 9 weeks 2–4 days by clinical gestational dating when using the conventional 14-day offset). The viewer now displays this age context and warns whenever the selected pregnancy week is not age-matched. Carnegie stage is not interchangeable with pregnancy week.
+
+### Stronger sources identified
+
+1. **HDBR Atlas — Human Fetal 3D Stages**: the atlas lists micro-CT-derived fetal 3D specimens at 8, 9, 10, 11 and 14 weeks post-conception, plus fetal brain examples. Its 14-weeks-post-conception specimen page describes micro-CT acquisition. The HDBR digital-download page says model files are available for research and teaching by contacting the team (hdbr@ncl.ac.uk); do not scrape or redistribute the viewer media. Source: https://hdbratlas.org/fetal-stages.html and https://hdbratlas.org/digital-downloads.html. HDBR ages are post-conception, approximately two weeks earlier than clinical gestational age.
+2. **Oxford OMNI / INTERGROWTH fetal brain atlas**: week-specific 3D brain volumes from 14–30 gestational weeks, in NIfTI format, with labels and growth curves. The site explicitly says academic use only and commercial use is not permitted (CC BY-NC 4.0). This is a brain-only dataset and is not suitable for commercial redistribution in this app without a separate licence. Source: https://oxford-omni-lab.github.io/atlas/.
+3. **DHARANI, IIT Madras**: high-resolution histology and 3D reconstructions of fetal brains at 14, 17, 21, 22 and 24 gestational weeks. It is a brain atlas, not a whole-fetus model. Source: https://iitm.humanbrain.in/dharani.
+4. **3D Atlas of Human Embryology**: detailed reconstructions from Carnegie stages 7–23, but the atlas uses CC BY-NC-ND 4.0. Do not modify or redistribute its files in this app without permission. Source: https://www.3dembryoatlas.com/blank.
+5. **Female Reproductive System 3D — eklirik**: a commercial asset pack currently listed at USD 149.25 on sale (price can change). It advertises an app licence, GLB/FBX assets, 492 named parts, pregnancy weeks 10–40, shape-key growth, uterus, placenta, cord and embryo stages. This is the most complete single-pack candidate found so far, but it is a paid asset and its exact integration/export terms and performance need review before purchase. Source: https://eklirik.itch.io/female-reproductive-system-3d.
+
+### Next asset acquisition priorities
+
+- Contact HDBR to request permission and suitable downloadable fetal model files for web education and public/commercial hosting.
+- Evaluate the eklirik asset pack as the paid alternative; do not purchase without explicit user approval.
+- Use the Oxford / DHARANI brain resources only for a separate brain research module and only within their non-commercial terms.
+- Add a model to a pregnancy week only when the source age, dating convention, licence and model scope are known.
+- Never scale a single Carnegie embryo model to imply that it depicts later fetal weeks.
