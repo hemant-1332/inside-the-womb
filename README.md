@@ -73,3 +73,14 @@ Some mobile networks or DNS resolvers may fail to resolve `3d.nih.gov` (for exam
 - https://www.ehd.org/virtual-human-embryo/stage.php?stage=23
 
 EHD pages provide stage descriptions, figures, sections and related media; they are not a substitute for a downloadable interactive 3D whole-fetus model. NIH 3D remains linked as a secondary option. The NIH site itself is currently indexed and reachable from some networks, so a DNS failure on one phone/network does not prove the service is globally down.
+
+
+## Locally hosted Carnegie Stage 20 specimen
+
+The Pages deployment downloads the NIH 3D Stage 20 GLB during the build and bundles it at `assets/models/stage20-repaired-nih3d.glb`. The PWA loads this same-origin file through Three.js, avoiding runtime requests to the NIH domain and browser CORS/DNS failures. The service worker caches the model after a successful fetch for subsequent offline visits.
+
+**Source:** Carnegie Human Embryo Stage 20, NIH 3D entry [3DPX-016951](https://3d.nih.gov/entries/3DPX-016951), version 3.02, submitted by kbrowne. **Licence: Creative Commons Attribution 4.0 International (CC BY 4.0)**. Attribution is required; commercial use is permitted. Credit in the app: “Carnegie Human Embryo Stage 20 · NIH 3D (3DPX-016951), submitted by kbrowne. CC BY 4.0.” Licence: https://creativecommons.org/licenses/by/4.0/.
+
+The GLB is approximately 8.7 MB and contains one mesh with 103,500 triangles. It is a static research reconstruction of a Carnegie Stage 20 embryo, not a gestational-week-20 fetus, not animated, and not a clinically validated scan. The model's source description is based on segmentation of the Carnegie Collection of Embryology specimen.
+
+The binary is fetched from the official NIH 3D output endpoint at build time rather than committed as a binary Git object. This keeps the repository source lightweight while serving the deployed model from the PWA's own origin.
