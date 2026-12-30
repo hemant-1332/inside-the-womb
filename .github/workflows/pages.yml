@@ -23,6 +23,14 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
+      - name: Fetch licensed NIH Stage 20 GLB for same-origin hosting
+        run: |
+          mkdir -p assets/models
+          curl --fail --location --retry 3 --retry-delay 2 \
+            "https://3d.nih.gov/api/submissions/46022/runs/c79944d4-8c53-43c1-b9f8-a692e42839c7/output-files/2470111" \
+            --output assets/models/stage20-repaired-nih3d.glb
+          test -s assets/models/stage20-repaired-nih3d.glb
+          test "$(head -c 4 assets/models/stage20-repaired-nih3d.glb)" = "glTF"
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
