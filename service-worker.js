@@ -1,4 +1,4 @@
-const CACHE='inside-the-womb-v6';
+const CACHE='inside-the-womb-v7';
 const FILES=['./','./index.html','./styles.css','./app.js','./viewer.js','./manifest.webmanifest','./assets/icon.svg','https://cdn.jsdelivr.net/npm/three@0.172.0/build/three.module.js','https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/controls/OrbitControls.js','https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/loaders/GLTFLoader.js','https://cdn.jsdelivr.net/npm/three@0.172.0/examples/jsm/libs/meshopt_decoder.module.js'];
 self.addEventListener('install',event=>event.waitUntil((async()=>{const cache=await caches.open(CACHE);await Promise.allSettled(FILES.map(url=>cache.add(url)));await self.skipWaiting()})()));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
