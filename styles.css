@@ -21,3 +21,17 @@ model-viewer{display:block;width:100%;height:clamp(320px,58vw,520px);background:
 .model-choice{font-size:11px;padding:8px 10px;background:#251627aa;border-color:#e7b4d055}
 .model-choice.active{background:#85518b;border-color:#e7b4d0}
 .asset-credit{font-size:10px!important;line-height:1.45!important;text-align:center;color:#cbb7cb!important;margin:6px auto 0;max-width:780px}
+
+
+/* NIH Carnegie research specimen links */
+.research-library{margin:14px 2px 6px;padding:14px;border:1px solid #986b8e88;border-radius:13px;background:#211827cc;color:#f4e8f1}
+.research-library-head{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}
+.research-library-head b{font:18px Georgia,serif}.research-library-head span{font-size:10px;letter-spacing:.5px;color:#d9b6d1}
+.research-library>p{font-size:12px;line-height:1.55;color:#d6c5d4;margin:9px 0}
+.research-stage-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.research-stage-links a{display:flex;flex-direction:column;gap:4px;padding:11px;border:1px solid #956b91;border-radius:10px;background:#3a263e;color:#ffe8f5;text-decoration:none;font-size:13px}
+.research-stage-links a:active{background:#71456f}
+.research-stage-links small{font-size:10px;color:#d6b8d1}
+.research-library .research-attribution{font-size:10px;color:#bdaebe;margin-bottom:0}
+.research-attribution a{color:#f2bde0;text-decoration:underline}
+@media(max-width:420px){.research-library{padding:11px}.research-stage-links{gap:6px}.research-stage-links a{padding:9px;font-size:12px}}
