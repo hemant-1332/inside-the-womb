@@ -62,3 +62,14 @@ A separate **Research embryo specimens** section links to the NIH 3D hosted inte
 These are **Carnegie embryonic stages**, not gestational week labels. Do not equate Carnegie Stage 23 with 23 weeks of pregnancy. The NIH hosted viewer is opened directly because its downloadable file API does not allow browser cross-origin fetch from this GitHub Pages origin. Each NIH 3D entry has its own licence and attribution information; review those terms before copying, modifying or redistributing any model files. NIH 3D states that model licensing varies: https://3d.nih.gov/faqs.
 
 DHARANI (IIT Madras) is linked as a separate research resource for developing fetal brain data (14–24 gestational weeks): https://iitm.humanbrain.in/dharani. The public dataset is CC BY 4.0, but the portal datasets are not packaged as a ready-made whole-fetus GLB and must not be represented as such.
+
+
+### Mobile fallback for NIH 3D access
+
+Some mobile networks or DNS resolvers may fail to resolve `3d.nih.gov` (for example, Safari's `ERR_NAME_NOT_RESOLVED`). The in-app research links therefore use the Endowment for Human Development's Virtual Human Embryo stage pages as the primary fallback:
+- https://www.ehd.org/virtual-human-embryo/stage.php?stage=16
+- https://www.ehd.org/virtual-human-embryo/stage.php?stage=18
+- https://www.ehd.org/virtual-human-embryo/stage.php?stage=20
+- https://www.ehd.org/virtual-human-embryo/stage.php?stage=23
+
+EHD pages provide stage descriptions, figures, sections and related media; they are not a substitute for a downloadable interactive 3D whole-fetus model. NIH 3D remains linked as a secondary option. The NIH site itself is currently indexed and reachable from some networks, so a DNS failure on one phone/network does not prove the service is globally down.
