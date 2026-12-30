@@ -47,3 +47,18 @@ The 3D model selector offers:
 - **Schematic week illustration**: the original procedural Three.js illustration. It remains a deliberately simplified teaching graphic, not a realistic fetal model or clinical anatomy. It is retained as an optional organ-selection illustration.
 
 The models are loaded from their publishers' CDNs at runtime. First-load network access is required; offline availability depends on browser caching and publisher CDN CORS/cache policies. Model source and licence notices must remain visible. The adult anatomy models are not fetal models and must not be presented as such.
+
+
+## Research embryo specimen library
+
+The in-app procedural week illustration is explicitly labelled as a schematic. It is not presented as a photorealistic fetus or a clinically validated model.
+
+A separate **Research embryo specimens** section links to the NIH 3D hosted interactive viewer for Carnegie Collection embryo reconstructions:
+- [Carnegie Stage 16 — NIH 3D 3DPX-016953](https://3d.nih.gov/entries/3DPX-016953)
+- [Carnegie Stage 18 — NIH 3D 3DPX-016952](https://3d.nih.gov/entries/3DPX-016952)
+- [Carnegie Stage 20 — NIH 3D 3DPX-016951](https://3d.nih.gov/entries/3DPX-016951)
+- [Carnegie Stage 23 — NIH 3D 3DPX-016950](https://3d.nih.gov/entries/3DPX-016950)
+
+These are **Carnegie embryonic stages**, not gestational week labels. Do not equate Carnegie Stage 23 with 23 weeks of pregnancy. The NIH hosted viewer is opened directly because its downloadable file API does not allow browser cross-origin fetch from this GitHub Pages origin. Each NIH 3D entry has its own licence and attribution information; review those terms before copying, modifying or redistributing any model files. NIH 3D states that model licensing varies: https://3d.nih.gov/faqs.
+
+DHARANI (IIT Madras) is linked as a separate research resource for developing fetal brain data (14–24 gestational weeks): https://iitm.humanbrain.in/dharani. The public dataset is CC BY 4.0, but the portal datasets are not packaged as a ready-made whole-fetus GLB and must not be represented as such.
