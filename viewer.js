@@ -103,11 +103,24 @@ if(host){
   
   fetus.scale.setScalar(.76+.3*t);
   if(activeAsset==='illustration')document.getElementById('scene-stage').textContent='Schematic illustration · Week '+week;
+  const ageNote=document.getElementById('model-age-note');
+  if(ageNote){
+   if(activeAsset==='stage20'){
+    const matched=week>=9&&week<=10;
+    ageNote.textContent=matched
+     ? 'Approximate developmental comparison: Carnegie Stage 20 is around 9–10 clinical gestational weeks. Carnegie staging is morphological, not a direct week label.'
+     : 'Research specimen only · Carnegie Stage 20 is approximately 9–10 clinical gestational weeks. It is NOT a Week '+week+' model; use it as a separate reference specimen.';
+   }else if(activeAsset==='illustration'){
+    ageNote.textContent='Illustrative week view · schematic proportions only; not a scan-derived or clinically validated fetal reconstruction.';
+   }else{
+    ageNote.textContent='Anatomical reference model · not a week-specific fetal specimen.';
+   }
+  }
   if(active!=='whole')setFocus(active);
  }
  async function showAsset(key){
   const sources={
-   stage20:{url:'./assets/models/stage20-repaired-nih3d.glb',rotationX:-Math.PI/2,label:'Carnegie Stage 20 · NIH 3D',credit:'Carnegie Human Embryo Stage 20 · NIH 3D (3DPX-016951), submitted by kbrowne. CC BY 4.0. This is a research specimen, not a week-20 fetus. Attribution and source link are provided in the app.'},
+   stage20:{url:'./assets/models/stage20-repaired-nih3d.glb',rotationX:-Math.PI/2,label:'Carnegie Stage 20 · early embryo research specimen',credit:'Carnegie Human Embryo Stage 20 · NIH 3D (3DPX-016951), submitted by kbrowne. CC BY 4.0. This embryo is approximately 9–10 clinical gestational weeks by age conversion; Carnegie stage is a morphological classification, not a pregnancy-week label. It is not representative of the selected week unless the age range is close.'},
    womb:{url:'https://mint.gg/free-3d-models/download/fetus-in-womb-model.glb',label:'Fetus in womb · CC0 1.0',credit:'Fetus in Womb Model by Mint · CC0 1.0 Universal. Static teaching model; not week-specific.'},
    female:{url:'https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/anatomy-female.glb',label:'Female anatomy · CC BY 4.0',credit:'Open Anatomy 3D. Model data CC BY 4.0; adapted from BodyParts3D (DBCLS), HuBMAP Human Reference Atlas and MakeHuman. See repository attribution.'},
    reproductive:{url:'https://cdn.jsdelivr.net/gh/organui/uterus-3d@fbe69d330f0ee0ccaa7dfb4e8d06e10145e0d53a/public/models/reproductive.glb',label:'Reproductive anatomy · CC BY 4.0',credit:'HuBMAP Human Reference Atlas 3D Reference Object Library, adapted by OrganUI · CC BY 4.0.'}
@@ -127,6 +140,7 @@ if(host){
    controls.autoRotate=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
    controls.target.set(0,0,0);camera.position.set(0,0.55,5.3);controls.update();
    document.getElementById('scene-stage').textContent=source.label;
+   const ageNote=document.getElementById('model-age-note');if(ageNote)ageNote.textContent=key==='stage20'?'Carnegie Stage 20 research embryo · approximately 9–10 clinical gestational weeks. Not a week-specific fetal model.':'Anatomical reference model · not a week-specific fetal specimen.';
    document.getElementById('anatomy-stage').textContent=source.label;
    document.getElementById('asset-credit').textContent=source.credit;
    document.querySelectorAll('.model-choice').forEach(b=>b.classList.toggle('active',b.dataset.model===key));
