@@ -35,3 +35,7 @@ model-viewer{display:block;width:100%;height:clamp(320px,58vw,520px);background:
 .research-library .research-attribution{font-size:10px;color:#bdaebe;margin-bottom:0}
 .research-attribution a{color:#f2bde0;text-decoration:underline}
 @media(max-width:420px){.research-library{padding:11px}.research-stage-links{gap:6px}.research-stage-links a{padding:9px;font-size:12px}}
+
+
+.model-age-note{position:absolute;z-index:3;left:12px;right:12px;bottom:36px;margin:auto;max-width:760px;padding:8px 11px;border:1px solid #e7b4d055;border-radius:9px;background:#211725d9;color:#ffe6f2;font-size:11px;line-height:1.45;text-align:center;pointer-events:none;backdrop-filter:blur(8px)}
+@media(max-width:650px){.model-age-note{left:8px;right:8px;bottom:32px;font-size:10px;padding:7px 9px}}
