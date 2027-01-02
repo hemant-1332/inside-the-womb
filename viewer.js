@@ -73,7 +73,7 @@ if(host){
  const focusNames={brain:['brain'],heart:['heart'],lungs:['lungL','lungR'],liver:['liver'],digestive:['stomach','digestive'],placenta:['placenta']};
  function setFocus(key){
   if(activeAsset!=='illustration'&&loadedAsset){
-   const map={brain:['brain'],heart:['heart'],lungs:['lung_l','lung_r','lungL','lungR'],liver:['liver'],digestive:['stomach','intestines','small_intestine','large_intestine'],placenta:['placenta'],whole:[]};
+   const map={brain:['brain'],heart:['heart'],lungs:['lung_l','lung_r','lungL','lungR'],liver:['liver'],digestive:['stomach','intestines','small_intestine','large_intestine'],placenta:['placenta'],bone:['bone_'],cartilage:['cartilage_'],whole:[]};
    const targets=map[key]||[];
    let matches=0;
    loadedAsset.traverse(o=>{if(o.isMesh){const hit=targets.some(n=>o.name.toLowerCase().includes(n.toLowerCase()));if(hit)matches++;o.visible=key==='whole'||targets.length===0||hit;}});
@@ -120,10 +120,6 @@ if(host){
  }
  async function showAsset(key){
   const sources={
-   stage20:{url:'./assets/models/stage20-repaired-nih3d.glb',rotationX:-Math.PI/2,label:'Carnegie Stage 20 · early embryo research specimen',credit:'Carnegie Human Embryo Stage 20 · NIH 3D (3DPX-016951), submitted by kbrowne. CC BY 4.0. This embryo is approximately 9–10 clinical gestational weeks by age conversion; Carnegie stage is a morphological classification, not a pregnancy-week label. It is not representative of the selected week unless the age range is close.'},
-   womb:{url:'https://mint.gg/free-3d-models/download/fetus-in-womb-model.glb',label:'Fetus in womb · CC0 1.0',credit:'Fetus in Womb Model by Mint · CC0 1.0 Universal. Static teaching model; not week-specific.'},
-   female:{url:'https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/anatomy-female.glb',label:'Female anatomy · CC BY 4.0',credit:'Open Anatomy 3D. Model data CC BY 4.0; adapted from BodyParts3D (DBCLS), HuBMAP Human Reference Atlas and MakeHuman. See repository attribution.'},
-   reproductive:{url:'https://cdn.jsdelivr.net/gh/organui/uterus-3d@fbe69d330f0ee0ccaa7dfb4e8d06e10145e0d53a/public/models/reproductive.glb',label:'Reproductive anatomy · CC BY 4.0',credit:'HuBMAP Human Reference Atlas 3D Reference Object Library, adapted by OrganUI · CC BY 4.0.'},
    chondrocranium13:{urls:['./assets/fetal-anatomy/13-weeks/13weeks_bone.glb','./assets/fetal-anatomy/13-weeks/13weeks_cartilage.glb'],label:'13-week fetal chondrocranium · bone + cartilage · CC0',credit:'13-week human fetal chondrocranium, separate bone and cartilage segmentations. Kaiser et al., Scientific Data (2024), DOI: 10.1038/s41597-024-03455-1. Dataset S-BSST1227 · CC0 1.0. This is a cranial anatomy research specimen, not a whole fetus or clinically validated model.'}
   };
   const source=sources[key];if(!source)return;
@@ -146,12 +142,12 @@ if(host){
    loadedAsset.position.sub(center);const maxDim=Math.max(size.x,size.y,size.z)||1;loadedAsset.scale.setScalar(3.0/maxDim);
    assetRoot.visible=true;fetus.visible=false;placentaGroup.visible=false;activeAsset=key;active='whole';
    document.querySelectorAll('.organ-button').forEach(b=>b.classList.toggle('active',b.dataset.organ==='whole'));
-   document.getElementById('anatomy-title').textContent='Whole model';
-   document.getElementById('anatomy-description').textContent='Rotate this reference model. Some structures may not be separately selectable; use Week illustration for the simplified organ-by-organ teaching view.';
+   document.getElementById('anatomy-title').textContent='13-week fetal skull';
+   document.getElementById('anatomy-description').textContent='Rotate the integrated bone and cartilage model. Choose Bone or Cartilage to isolate each segmentation.';
    controls.autoRotate=!window.matchMedia('(prefers-reduced-motion: reduce)').matches;
    controls.target.set(0,0,0);camera.position.set(0,0.55,5.3);controls.update();
    document.getElementById('scene-stage').textContent=source.label;
-   const ageNote=document.getElementById('model-age-note');if(ageNote)ageNote.textContent=key==='stage20'?'Carnegie Stage 20 research embryo · approximately 9–10 clinical gestational weeks. Not a week-specific fetal model.':'Anatomical reference model · not a week-specific fetal specimen.';
+   const ageNote=document.getElementById('model-age-note');if(ageNote)ageNote.textContent='13-week human fetal chondrocranium research specimen · bone and cartilage only. Not a whole-fetus model.';
    document.getElementById('anatomy-stage').textContent=source.label;
    document.getElementById('asset-credit').textContent=source.credit;
    document.querySelectorAll('.model-choice').forEach(b=>b.classList.toggle('active',b.dataset.model===key));
@@ -159,7 +155,7 @@ if(host){
   }catch(error){
    console.error('3D asset failed to load',key,error);
    status.textContent='Reference model unavailable. Showing the schematic week illustration instead.';
-   if(key==='womb'||key==='stage20'){
+   if(key==='chondrocranium13'){
     assetRoot.visible=false;fetus.visible=true;placentaGroup.visible=true;activeAsset='illustration';active='whole';
     document.querySelectorAll('.model-choice').forEach(b=>b.classList.toggle('active',b.dataset.model==='illustration'));
     document.getElementById('asset-credit').textContent='Fallback: procedural schematic illustration · not clinical anatomy.';
@@ -178,8 +174,8 @@ if(host){
  document.getElementById('scene-loading').style.display='none';
  window.InsideWomb3D={setWeek,focus:setFocus,reset:()=>{active='whole';if(activeAsset!=='illustration')showAsset(activeAsset);else setFocus('whole')},showAsset,showIllustration};
  const initialWeek=Number(document.getElementById('week-title')?.textContent.match(/\d+/)?.[0]||13);setWeek(initialWeek);
- // Start with the locally hosted NIH Carnegie Stage 20 research specimen.
- showAsset('stage20');
+ // Start with the locally hosted 13-week fetal chondrocranium research specimen.
+ showAsset('chondrocranium13');
  }catch(error){
   console.error('Inside the Womb 3D viewer could not start:',error);
   const loading=document.getElementById('scene-loading');
