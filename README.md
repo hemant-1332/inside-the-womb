@@ -44,6 +44,7 @@ The 3D model selector offers:
 - **Default — Fetus in womb**: Mint Fetus in Womb Model, GLB, CC0 1.0 Universal. It is a static, single-mesh teaching model and is not week-specific. It can be rotated and zoomed, but it does not animate fetal movement or morph across gestational weeks.
 - **Female anatomy**: Open Anatomy 3D female model. Model assets CC BY 4.0; required attribution is displayed in the viewer.
 - **Reproductive anatomy**: OrganUI's HuBMAP Human Reference Atlas reproductive model, CC BY 4.0; attribution is displayed in the viewer.
+- **13-week fetal skull**: paired bone and cartilage GLB segmentations from the human fetal chondrocranium atlas. The two research meshes are hosted locally at `assets/fetal-anatomy/13-weeks/`. They show cranial skeletal/cartilage anatomy only, not a whole fetus. Dataset S-BSST1227 is CC0 1.0; the research article is Kaiser et al., *Scientific Data* (2024), DOI [10.1038/s41597-024-03455-1](https://doi.org/10.1038/s41597-024-03455-1). The viewer applies distinct materials to bone and cartilage.
 - **Schematic week illustration**: the original procedural Three.js illustration. It remains a deliberately simplified teaching graphic, not a realistic fetal model or clinical anatomy. It is retained as an optional organ-selection illustration.
 
 The models are loaded from their publishers' CDNs at runtime. First-load network access is required; offline availability depends on browser caching and publisher CDN CORS/cache policies. Model source and licence notices must remain visible. The adult anatomy models are not fetal models and must not be presented as such.
@@ -116,6 +117,7 @@ The project will not buy commercial 3D asset packs. New model files must have a 
 
 Current usable assets:
 - NIH Carnegie Stage 20: CC BY 4.0, locally hosted with attribution.
+- 13-week fetal chondrocranium bone and cartilage meshes: CC0 1.0, locally hosted as separate GLB assets; source dataset S-BSST1227 and Kaiser et al. (2024), DOI 10.1038/s41597-024-03455-1.
 - Open Anatomy 3D female anatomy: model data CC BY 4.0 with attribution.
 - OrganUI reproductive anatomy: Human Reference Atlas model data CC BY 4.0 with attribution.
 - Original procedural week illustration: authored in this project; explicitly schematic, not realistic clinical anatomy.
