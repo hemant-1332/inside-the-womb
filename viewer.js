@@ -159,7 +159,7 @@ if(host){
   }catch(error){
    console.error('3D asset failed to load',key,error);
    status.textContent='Reference model unavailable. Showing the schematic week illustration instead.';
-   if(key==='womb'){
+   if(key==='womb'||key==='stage20'){
     assetRoot.visible=false;fetus.visible=true;placentaGroup.visible=true;activeAsset='illustration';active='whole';
     document.querySelectorAll('.model-choice').forEach(b=>b.classList.toggle('active',b.dataset.model==='illustration'));
     document.getElementById('asset-credit').textContent='Fallback: procedural schematic illustration · not clinical anatomy.';
