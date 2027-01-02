@@ -123,12 +123,23 @@ if(host){
    stage20:{url:'./assets/models/stage20-repaired-nih3d.glb',rotationX:-Math.PI/2,label:'Carnegie Stage 20 · early embryo research specimen',credit:'Carnegie Human Embryo Stage 20 · NIH 3D (3DPX-016951), submitted by kbrowne. CC BY 4.0. This embryo is approximately 9–10 clinical gestational weeks by age conversion; Carnegie stage is a morphological classification, not a pregnancy-week label. It is not representative of the selected week unless the age range is close.'},
    womb:{url:'https://mint.gg/free-3d-models/download/fetus-in-womb-model.glb',label:'Fetus in womb · CC0 1.0',credit:'Fetus in Womb Model by Mint · CC0 1.0 Universal. Static teaching model; not week-specific.'},
    female:{url:'https://cdn.jsdelivr.net/npm/open-anatomy-3d@0.1.0/models/anatomy-female.glb',label:'Female anatomy · CC BY 4.0',credit:'Open Anatomy 3D. Model data CC BY 4.0; adapted from BodyParts3D (DBCLS), HuBMAP Human Reference Atlas and MakeHuman. See repository attribution.'},
-   reproductive:{url:'https://cdn.jsdelivr.net/gh/organui/uterus-3d@fbe69d330f0ee0ccaa7dfb4e8d06e10145e0d53a/public/models/reproductive.glb',label:'Reproductive anatomy · CC BY 4.0',credit:'HuBMAP Human Reference Atlas 3D Reference Object Library, adapted by OrganUI · CC BY 4.0.'}
+   reproductive:{url:'https://cdn.jsdelivr.net/gh/organui/uterus-3d@fbe69d330f0ee0ccaa7dfb4e8d06e10145e0d53a/public/models/reproductive.glb',label:'Reproductive anatomy · CC BY 4.0',credit:'HuBMAP Human Reference Atlas 3D Reference Object Library, adapted by OrganUI · CC BY 4.0.'},
+   chondrocranium13:{urls:['./assets/fetal-anatomy/13-weeks/13weeks_bone.glb','./assets/fetal-anatomy/13-weeks/13weeks_cartilage.glb'],label:'13-week fetal chondrocranium · bone + cartilage · CC0',credit:'13-week human fetal chondrocranium, separate bone and cartilage segmentations. Kaiser et al., Scientific Data (2024), DOI: 10.1038/s41597-024-03455-1. Dataset S-BSST1227 · CC0 1.0. This is a cranial anatomy research specimen, not a whole fetus or clinically validated model.'}
   };
   const source=sources[key];if(!source)return;
   const status=document.getElementById('scene-loading');status.style.display='grid';status.textContent='Loading '+source.label+'…';
   try{
-   if(!assetCache.has(key)){const gltf=await assetLoader.loadAsync(source.url);assetCache.set(key,gltf.scene);}
+   if(!assetCache.has(key)){
+    if(source.urls){
+     const combined=new THREE.Group();
+     const [boneGltf,cartilageGltf]=await Promise.all(source.urls.map(url=>assetLoader.loadAsync(url)));
+     const boneMaterial=new THREE.MeshStandardMaterial({color:0xe9d8bd,roughness:.62,metalness:.02});
+     const cartilageMaterial=new THREE.MeshStandardMaterial({color:0xc77da5,roughness:.48,metalness:.02,transparent:true,opacity:.78});
+     boneGltf.scene.traverse(o=>{if(o.isMesh){o.material=boneMaterial;o.name='bone_'+o.name;}});
+     cartilageGltf.scene.traverse(o=>{if(o.isMesh){o.material=cartilageMaterial;o.name='cartilage_'+o.name;}});
+     combined.add(boneGltf.scene,cartilageGltf.scene);assetCache.set(key,combined);
+    }else{const gltf=await assetLoader.loadAsync(source.url);assetCache.set(key,gltf.scene);}
+   }
    if(loadedAsset)assetRoot.remove(loadedAsset);
    loadedAsset=assetCache.get(key).clone(true);loadedAsset.rotation.x=source.rotationX||0;assetRoot.add(loadedAsset);
    const box=new THREE.Box3().setFromObject(loadedAsset),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());
