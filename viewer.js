@@ -105,15 +105,10 @@ if(host){
   if(activeAsset==='illustration')document.getElementById('scene-stage').textContent='Schematic illustration · Week '+week;
   const ageNote=document.getElementById('model-age-note');
   if(ageNote){
-   if(activeAsset==='stage20'){
-    const matched=week>=9&&week<=10;
-    ageNote.textContent=matched
-     ? 'Approximate developmental comparison: Carnegie Stage 20 is around 9–10 clinical gestational weeks. Carnegie staging is morphological, not a direct week label.'
-     : 'Research specimen only · Carnegie Stage 20 is approximately 9–10 clinical gestational weeks. It is NOT a Week '+week+' model; use it as a separate reference specimen.';
-   }else if(activeAsset==='illustration'){
+   if(activeAsset==='illustration'){
     ageNote.textContent='Illustrative week view · schematic proportions only; not a scan-derived or clinically validated fetal reconstruction.';
    }else{
-    ageNote.textContent='Anatomical reference model · not a week-specific fetal specimen.';
+    ageNote.textContent='13-week human fetal chondrocranium research specimen · bone and cartilage only. Not a whole-fetus model.';
    }
   }
   if(active!=='whole')setFocus(active);
