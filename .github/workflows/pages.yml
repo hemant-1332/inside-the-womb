@@ -27,19 +27,6 @@ jobs:
         uses: actions/configure-pages@v5
         with:
           enablement: true
-      - name: Fetch licensed NIH Stage 20 GLB for same-origin hosting
-        run: |
-          mkdir -p assets/models
-          if curl --fail --location --connect-timeout 15 --max-time 90 --retry 1 --retry-delay 2 \
-            "https://3d.nih.gov/api/submissions/46022/runs/c79944d4-8c53-43c1-b9f8-a692e42839c7/output-files/2470111" \
-            --output assets/models/stage20-repaired-nih3d.glb \
-            && test -s assets/models/stage20-repaired-nih3d.glb \
-            && test "$(head -c 4 assets/models/stage20-repaired-nih3d.glb)" = "glTF"; then
-            echo "NIH Stage 20 model downloaded and validated."
-          else
-            echo "Warning: NIH Stage 20 model unavailable; the viewer will fall back to the schematic illustration."
-            rm -f assets/models/stage20-repaired-nih3d.glb
-          fi
       - name: Upload site
         uses: actions/upload-pages-artifact@v3
         with:
